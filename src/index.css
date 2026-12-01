@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-cocoa antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-medium tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-blush text-cocoa;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-cocoa/40 ring-offset-2 ring-offset-ivory;
+  }
+}
+
+@layer components {
+  /* Page container used by every page + the navbar so edges always align */
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-cocoa-line bg-paper shadow-soft;
+  }
+
+  /* Hide scrollbars on horizontal shelves while keeping scroll */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet: keep our custom pins free of the default white box */
+.kahani-pin { background: transparent; border: 0; }
+.leaflet-container { font-family: inherit; background: #F2EEE2; }
